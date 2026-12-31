@@ -9,6 +9,7 @@
     "target": "es2018",
     "noImplicitAny": false,
     "moduleResolution": "node",
+    "skipLibCheck": true,
     "sourceMap": true,
     "outDir": "dist",
     "paths": {

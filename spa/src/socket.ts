@@ -68,7 +68,8 @@ class SocketManager {
   public start(): Promise<void> {
     if (this.socket) return;
     debugMsg("starting socket...");
-    this.socket = SocketIO.io();
+    // the socket server is part of the API, and is reached through its /api proxy rule
+    this.socket = SocketIO.io({ path: "/api/socket.io" });
     this.socket.on("connect", () => this.onConnect());
     this.socket.on("disconnect", () => this.onDisconnect());
     this.socket.on("reconnect", () => this.onReconnect());

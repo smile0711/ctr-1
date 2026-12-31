@@ -27,6 +27,7 @@ import {
   voteRoutes,
   fundboxRoutes,
 } from './routes';
+import { attachSocketServer } from './socket';
 
 require('./cron/cron')();
 
@@ -87,5 +88,6 @@ app.use((error: HttpException, request: Request, response: Response) => {
 });
 
 const server = http.createServer(app);
+attachSocketServer(server);
 const port = process.env.PORT || 3000;
 server.listen(port, () => console.log(`Listening on port ${port}`));
