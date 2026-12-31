@@ -52,6 +52,8 @@ services:
             - "db"
         volumes:
             - ./spa:/usr/src/app
+        environment:
+            API_HOST: "ct-api"
         working_dir: /usr/src/app
         ports:
             - "8000:8000"

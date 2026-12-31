@@ -42,7 +42,7 @@ function validJwt(token) {
 function getPrimaryRole(token) {
     return new Promise((resolve, reject) => {
         const req = http.get({
-            hostname: process.env.API_HOST || "ct-api",
+            hostname: process.env.API_HOST || "127.0.0.1",
             port: process.env.API_PORT || 3000,
             path: "/api/member/getrolename",
             headers: {
